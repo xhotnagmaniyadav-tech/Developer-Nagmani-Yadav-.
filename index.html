@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Invitation</title>
+
+<style>
+
+body{
+margin:0;
+padding:0;
+font-family:Arial, sans-serif;
+text-align:center;
+background:linear-gradient(to bottom,#ff9a9e,#fad0c4);
+color:#fff;
+}
+
+.container{
+padding:50px 20px;
+}
+
+h1{
+font-size:40px;
+margin-bottom:10px;
+}
+
+h2{
+font-size:28px;
+}
+
+.date{
+font-size:22px;
+margin-top:10px;
+}
+
+.countdown{
+font-size:30px;
+margin-top:30px;
+}
+
+button{
+padding:12px 25px;
+font-size:18px;
+border:none;
+background:#ff4b5c;
+color:white;
+border-radius:5px;
+cursor:pointer;
+margin-top:20px;
+}
+
+@media(max-width:600px){
+h1{
+font-size:28px;
+}
+h2{
+font-size:20px;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Wedding Invitation</h1>
+
+<h2>Nagmani-Yadav ❤️ Bride Name</h2>
+
+<p class="date">22 December 2025</p>
+
+<div class="countdown" id="countdown"></div>
+
+<button onclick="alert('You are invited!')">View Details</button>
+
+</div>
+
+<script>
+
+var weddingDate = new Date("Dec 22, 2025 00:00:00").getTime();
+
+var x = setInterval(function(){
+
+var now = new Date().getTime();
+var distance = weddingDate - now;
+
+var days = Math.floor(distance / (1000*60*60*24));
+var hours = Math.floor((distance % (1000*60*60*24))/(1000*60*60));
+var minutes = Math.floor((distance % (1000*60*60))/(1000*60));
+var seconds = Math.floor((distance % (1000*60))/1000);
+
+document.getElementById("countdown").innerHTML =
+days + "d " + hours + "h " + minutes + "m " + seconds + "s ";
+
+if(distance < 0){
+clearInterval(x);
+document.getElementById("countdown").innerHTML = "Wedding Day 🎉";
+}
+
+},1000);
+
+</script>
+
+</body>
+</html>
