@@ -1,108 +1,170 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Wedding Invitation</title>
 
 <style>
 
 body{
 margin:0;
-padding:0;
-font-family:Arial, sans-serif;
+font-family:Arial;
 text-align:center;
-background:linear-gradient(to bottom,#ff9a9e,#fad0c4);
-color:#fff;
+background:linear-gradient(#f08a8a,#f7c5c5);
+color:white;
 }
 
-.container{
-padding:50px 20px;
+/* opening */
+
+#open{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+}
+
+button{
+background:#ff4d5a;
+border:none;
+padding:15px 35px;
+font-size:18px;
+color:white;
+border-radius:8px;
+cursor:pointer;
+}
+
+/* main */
+
+#main{
+display:none;
+padding:80px 20px;
 }
 
 h1{
 font-size:40px;
-margin-bottom:10px;
 }
 
 h2{
-font-size:28px;
+font-size:26px;
 }
 
-.date{
-font-size:22px;
-margin-top:10px;
-}
-
-.countdown{
-font-size:30px;
-margin-top:30px;
-}
-
-button{
-padding:12px 25px;
-font-size:18px;
-border:none;
-background:#ff4b5c;
-color:white;
-border-radius:5px;
-cursor:pointer;
+#timer{
+font-size:40px;
 margin-top:20px;
 }
 
-@media(max-width:600px){
-h1{
-font-size:28px;
+.section{
+margin-top:80px;
 }
-h2{
-font-size:20px;
-}
+
+img{
+width:250px;
+border-radius:10px;
 }
 
 </style>
+
 </head>
 
 <body>
 
-<div class="container">
+<div id="open">
+
+<h1>Wedding Invitation</h1>
+
+<button onclick="openInvite()">Open Invitation</button>
+
+</div>
+
+
+<div id="main">
 
 <h1>Wedding Invitation</h1>
 
 <h2>Nagmani-Yadav ❤️ Bride Name</h2>
 
-<p class="date">22 December 2025</p>
+<p>22 December 2025</p>
 
-<div class="countdown" id="countdown"></div>
+<div id="timer">5</div>
 
-<button onclick="alert('You are invited!')">View Details</button>
+<div id="msg"></div>
+
+
+<div class="section">
+
+<h2>Our Wedding</h2>
+
+<p>You are invited to celebrate our special day</p>
+
+<img src="https://i.imgur.com/8Km9tLL.jpg">
 
 </div>
 
+
+<div class="section">
+
+<h2>Location</h2>
+
+<p>Wedding Hall</p>
+
+</div>
+
+
+<button onclick="playMusic()">Play Music 🎵</button>
+
+<audio id="music">
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+</div>
+
+
 <script>
 
-var weddingDate = new Date("Dec 22, 2025 00:00:00").getTime();
+function openInvite(){
 
-var x = setInterval(function(){
+document.getElementById("open").style.display="none";
+document.getElementById("main").style.display="block";
 
-var now = new Date().getTime();
-var distance = weddingDate - now;
+timer();
 
-var days = Math.floor(distance / (1000*60*60*24));
-var hours = Math.floor((distance % (1000*60*60*24))/(1000*60*60));
-var minutes = Math.floor((distance % (1000*60*60))/(1000*60));
-var seconds = Math.floor((distance % (1000*60))/1000);
+}
 
-document.getElementById("countdown").innerHTML =
-days + "d " + hours + "h " + minutes + "m " + seconds + "s ";
+function timer(){
 
-if(distance < 0){
+let t=5;
+
+let x=setInterval(function(){
+
+document.getElementById("timer").innerHTML=t;
+
+t--;
+
+if(t<0){
+
 clearInterval(x);
-document.getElementById("countdown").innerHTML = "Wedding Day 🎉";
+
+document.getElementById("timer").innerHTML="";
+document.getElementById("msg").innerHTML="Wedding Day 🎉";
+
 }
 
 },1000);
 
+}
+
+function playMusic(){
+
+document.getElementById("music").play();
+
+}
+
 </script>
 
 </body>
+
 </html>
